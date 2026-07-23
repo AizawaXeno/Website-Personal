@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weathernow - Cuaca Pixel</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- === SKRIN PEMBUKA (HEADER) === -->
+    <header class="header">
+        <div class="kotak-header">
+            <div class="logo-pixel">
+                <span class="ikon-logo">☀️</span>
+                <h1 class="judul-pixel">Weathernow</h1>
+            </div>
+            <p class="subjudul-pixel">~ PRAKIRAAN CUACA SELURUH INDONESIA ~</p>
+        </div>
+    </header>
+
+    <!-- === KONTEN UTAMA === -->
+    <main>
+
+        <!-- === BAGIAN PENCARIAN === -->
+        <section class="bagian-cari">
+            <div class="container">
+                <div class="kotak-cari">
+                    <h2 class="teks-kuning">⚡ CARI KOTA ⚡</h2>
+                    <p class="deskripsi-cari">Ketik nama kota di Indonesia buat lihat ramalan cuacanya!</p>
+                    <div class="baris-cari">
+                        <input
+                            type="text"
+                            id="input-cari"
+                            class="input-pixel"
+                            placeholder="Cth: Makassar, Jakarta..."
+                            autocomplete="off"
+                        >
+                        <button id="tombol-cari" class="tombol-pixel">
+                            🔍 CARI
+                        </button>
+                    </div>
+                    <div id="daftar-saran" class="daftar-saran"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- === BAGIAN HASIL CUACA === -->
+        <section class="bagian-hasil">
+            <div class="container">
+
+                <!-- STATE: SEDANG MEMUAT -->
+                <div id="state-loading" class="kotak-state kotak-loading hidden">
+                    <div class="pixel-spinner"></div>
+                    <p class="teks-berkedip">> SEDANG MENGAMBIL DATA CUACA...</p>
+                    <p class="teks-kecil-pixel">Mohon tunggu sebentar...</p>
+                </div>
+
+                <!-- STATE: ERROR / GALAT -->
+                <div id="state-error" class="kotak-state kotak-error hidden">
+                    <div class="ikon-error">⚠️</div>
+                    <h2 class="teks-merah">TERJADI KESALAHAN!</h2>
+                    <p id="pesan-error" class="pesan-error">Pesan error...</p>
+                    <button id="tombol-ulang" class="tombol-pixel tombol-merah">
+                        🔄 COBA LAGI
+                    </button>
+                </div>
+
+                <!-- STATE: HASIL CUACA -->
+                <div id="state-hasil" class="kotak-state kotak-hasil hidden">
+                    <div class="kartu-cuaca">
+                        <!-- Baris atas: lokasi & ikon -->
+                        <div class="baris-lokasi">
+                            <div class="info-lokasi">
+                                <h2 id="nama-kota" class="teks-cyan">-</h2>
+                                <p id="nama-provinsi" class="teks-kuning">-</p>
+                            </div>
+                            <div class="ikon-besar">
+                                <span id="ikon-cuaca">☀️</span>
+                            </div>
+                        </div>
+
+                        <!-- Suhu utama -->
+                        <div class="bagian-suhu">
+                            <div class="suhu-utama">
+                                <span id="nilai-suhu">--</span>
+                                <span class="satuan-suhu">°C</span>
+                            </div>
+                            <p id="deskripsi-cuaca" class="deskripsi-cuaca">-</p>
+                        </div>
+
+                        <!-- Detail cuaca -->
+                        <div class="grid-detail">
+                            <div class="item-detail">
+                                <span class="ikon-detail">💧</span>
+                                <div class="info-detail">
+                                    <span class="label-detail">KELEMBAPAN</span>
+                                    <span id="nilai-kelembapan" class="nilai-detail">--%</span>
+                                </div>
+                            </div>
+                            <div class="item-detail">
+                                <span class="ikon-detail">💨</span>
+                                <div class="info-detail">
+                                    <span class="label-detail">KEC. ANGIN</span>
+                                    <span id="nilai-angin" class="nilai-detail">-- km/j</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STATE: AWAL (SEBELUM CARI) -->
+                <div id="state-awal" class="kotak-state kotak-awal">
+                    <div class="ikon-awal">🎮</div>
+                    <h2 class="teks-kuning">SELAMAT DATANG!</h2>
+                    <p>Tekan tombol <span class="teks-hijau">CARI</span> atau tekan <span class="teks-hijau">ENTER</span> buat mulai!</p>
+
+                    <!-- Daftar Kota yang Bisa Dicari -->
+                    <div class="daftar-lokasi">
+                        <button id="toggle-daftar" class="tombol-toggle">📋 LIHAT DAFTAR KOTA 📋</button>
+                        <div id="isi-daftar-kota" class="isi-daftar-kota hidden">
+                            <p class="teks-kecil-pixel" style="margin-bottom:8px;">Ketik nama kota di kolom pencarian, atau klik langsung:</p>
+                            <div id="grid-kota" class="grid-kota"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- === KAKI HALAMAN (FOOTER) === -->
+    <footer class="footer">
+        <div class="container">
+            <div class="kotak-footer">
+                <p>&copy; 2026 <strong class="teks-kuning">Weathernow</strong> — All Rights Reserved</p>
+                <p class="teks-kecil-pixel">Dibuat oleh <strong class="teks-hijau">Kelompok 7</strong></p>
+                <p class="teks-kecil-pixel">Ammar Muflih • Khusnul Khatimah • Nurisma • Muh Nur Asdianto</p>
+                <p class="teks-kecil-pixel">Data cuaca dari <a href="https://wttr.in" target="_blank" rel="noopener" class="tautan-pixel">wttr.in</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
+
